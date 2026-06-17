@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENTRY // LIFEGUARD PROTOCOL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="scanlines"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-mark">SENTRY<span class="nav-mark-sub">/LIFEGUARD</span></div>
+  <div class="nav-status"><span class="dot"></span>SYSTEM ARMED</div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-rig">
+    <div class="orb-scene">
+      <div class="orb" id="orb">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="core"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-text">
+    <p class="eyebrow">CLASSIFICATION: PERSONAL VITALS // ACCESS: SELF</p>
+    <h1 class="hero-title">YOUR BODY<br>IS BEING<br><em>OBSERVED.</em></h1>
+    <p class="hero-sub">An unsleeping intelligence reads what you eat, how long you rest, how often you move &mdash; then tells you, without mercy, where you stand.</p>
+    <button class="btn-primary" id="beginBtn">BEGIN INTAKE <span class="arrow">&#8595;</span></button>
+  </div>
+
+  <div class="hero-readout">
+    <div class="readout-line"><span>HR</span><span id="hrLive">--</span></div>
+    <div class="readout-line"><span>STATUS</span><span>STANDBY</span></div>
+    <div class="readout-line"><span>SUBJECTS SCANNED</span><span id="scanCount">204,811</span></div>
+  </div>
+  <p class="scroll-cue">SCROLL TO PROCEED</p>
+</section>
+
+<!-- ============ DOSSIER STATEMENT ============ -->
+<section class="dossier">
+  <div class="dossier-stamp">REDACTED</div>
+  <p class="dossier-text">
+    Most people do not know their own condition. They guess. They assume the tiredness is normal,
+    the shortness of breath is age, the sugar is a treat well earned. <span class="hl">Sentry does not guess.</span>
+    Sentry cross-references your inputs against population health data and returns a verdict &mdash;
+    a number, a diagnosis, a sentence. What you do with it is the only freedom left to you.
+  </p>
+</section>
+
+<!-- ============ INTAKE FORM ============ -->
+<section class="intake" id="intake">
+  <div class="intake-head">
+    <p class="eyebrow">STEP 1 OF 1</p>
+    <h2 class="section-title">SUBMIT YOUR VITALS</h2>
+  </div>
+
+  <form class="intake-form" id="vitalsForm">
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">AGE <em>(years)</em></span>
+        <input type="number" name="age" min="10" max="100" required placeholder="29">
+      </label>
+      <label class="field">
+        <span class="field-label">SEX</span>
+        <select name="sex" required>
+          <option value="" disabled selected>SELECT</option>
+          <option value="male">MALE</option>
+          <option value="female">FEMALE</option>
+          <option value="other">OTHER / PREFER NOT TO SAY</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">HEIGHT <em>(cm)</em></span>
+        <input type="number" name="height" min="100" max="230" required placeholder="172">
+      </label>
+      <label class="field">
+        <span class="field-label">WEIGHT <em>(kg)</em></span>
+        <input type="number" name="weight" min="30" max="250" required placeholder="68">
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">AVG. SLEEP <em>(hrs/night)</em></span>
+        <input type="number" name="sleep" min="0" max="14" step="0.5" required placeholder="6.5">
+      </label>
+      <label class="field">
+        <span class="field-label">EXERCISE <em>(days/week)</em></span>
+        <input type="number" name="exercise" min="0" max="7" required placeholder="2">
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">WATER INTAKE <em>(glasses/day)</em></span>
+        <input type="number" name="water" min="0" max="20" required placeholder="4">
+      </label>
+      <label class="field">
+        <span class="field-label">SCREEN TIME <em>(hrs/day)</em></span>
+        <input type="number" name="screen" min="0" max="20" required placeholder="7">
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">SMOKING</span>
+        <select name="smoke" required>
+          <option value="" disabled selected>SELECT</option>
+          <option value="no">NO</option>
+          <option value="occasional">OCCASIONAL</option>
+          <option value="yes">REGULAR</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">ALCOHOL</span>
+        <select name="alcohol" required>
+          <option value="" disabled selected>SELECT</option>
+          <option value="no">NONE</option>
+          <option value="occasional">OCCASIONAL</option>
+          <option value="frequent">FREQUENT</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field field-full">
+      <span class="field-label">JUNK / PROCESSED FOOD <em>(meals per week)</em></span>
+      <input type="number" name="junk" min="0" max="21" required placeholder="9">
+    </label>
+
+    <label class="field field-full">
+      <span class="field-label">STRESS LEVEL <em>(self-rated)</em></span>
+      <input type="range" name="stress" min="1" max="10" value="5" class="slider" id="stressSlider">
+      <div class="slider-marks"><span>CALM</span><span id="stressVal">5</span><span>OVERWHELMED</span></div>
+    </label>
+
+    <button type="submit" class="btn-primary btn-submit">RUN DIAGNOSTIC <span class="arrow">&#8594;</span></button>
+  </form>
+</section>
+
+<!-- ============ VERDICT ============ -->
+<section class="verdict" id="verdict">
+  <div class="verdict-inner">
+    <div class="stamp-wrap">
+      <div class="verdict-stamp" id="verdictStamp">CRITICAL</div>
+    </div>
+    <p class="eyebrow">DIAGNOSTIC COMPLETE &mdash; SUBJECT <span id="subjectId">#000000</span></p>
+    <h2 class="verdict-title">CONDITION SCORE: <span id="scoreNum">00</span><span class="score-of">/100</span></h2>
+
+    <div class="meter">
+      <div class="meter-fill" id="meterFill"></div>
+    </div>
+
+    <p class="verdict-summary" id="verdictSummary">Awaiting analysis.</p>
+
+    <div class="metric-grid" id="metricGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DIET ============ -->
+<section class="plan-section" id="dietSection">
+  <p class="eyebrow">DIETARY ORDER</p>
+  <h2 class="section-title">WHAT YOU MAY CONSUME</h2>
+  <div class="plan-cols">
+    <div class="plan-col approve">
+      <h3>CLEARED FOR INTAKE</h3>
+      <ul id="eatList"></ul>
+    </div>
+    <div class="plan-col deny">
+      <h3>FLAGGED &mdash; RESTRICT</h3>
+      <ul id="avoidList"></ul>
+    </div>
+  </div>
+  <div class="macro-row" id="macroRow"></div>
+</section>
+
+<!-- ============ TIMETABLE ============ -->
+<section class="timetable-section" id="timetableSection">
+  <p class="eyebrow">DAILY DIRECTIVE</p>
+  <h2 class="section-title">YOUR SCHEDULE, ENFORCED</h2>
+  <div class="timetable" id="timetable"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <button class="btn-ghost" id="restartBtn">RUN ANOTHER DIAGNOSTIC</button>
+  <p class="footer-note">SENTRY is not a medical device. This is a wellness estimate, not a diagnosis. Consult a physician for real concerns.</p>
+  <p class="footer-mark">SENTRY LIFEGUARD PROTOCOL &mdash; ALL READINGS LOCAL TO YOUR DEVICE, NOTHING TRANSMITTED</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
